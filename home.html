@@ -3,20 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>Dashboard Financeiro</title>
     <link rel="stylesheet" href="home.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
 <!-- menu lateral-->
 <div>
 <iframe src="./menu/menu.html" 
-        style="width:80%; height:100%; border:none; 
+        style="width:20%; height:100%; border:none; 
                position:fixed; left:0; top:0; bottom:0;">
 </iframe>
 </div>
 
+<div class="main-content">
+    <div class="dashboard-container">
+        <h1>Dashboard Financeiro</h1>
+        
+        <div class="cards">
+            <div class="card">
+                <h3>Saldo Total</h3>
+                <p style="font-size: 24px; color: #10B981; font-weight: bold;">R$ 15.420,00</p>
+            </div>
+            <div class="card">
+                <h3>Gastos Fixos</h3>
+                <p style="font-size: 24px; color: #e74c3c; font-weight: bold;">R$ 3.250,00</p>
+            </div>
+            <div class="card">
+                <h3>Investimentos</h3>
+                <p style="font-size: 24px; color: #007bff; font-weight: bold;">R$ 8.100,00</p>
+            </div>
+        </div>
 
+        <div class="charts-container">
+            <div class="chart-box">
+                <canvas id="fluxoCaixa"></canvas>
+            </div>
+            <div class="chart-box">
+                <canvas id="gastosSetor"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctx1 = document.getElementById('fluxoCaixa').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+            datasets: [{
+                label: 'Receitas',
+                data: [12000, 15000, 14000, 18000, 16000, 19000],
+                borderColor: '#10B981',
+                tension: 0.1
+            }, {
+                label: 'Despesas',
+                data: [8000, 9000, 8500, 11000, 10000, 10500],
+                borderColor: '#e74c3c',
+                tension: 0.1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Fluxo de Caixa'
+                }
+            }
+        }
+    });
+
+    const ctx2 = document.getElementById('gastosSetor').getContext('2d');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: ['Setor 1', 'Setor 2', 'Setor 3'],
+            datasets: [{
+                data: [1200, 1350, 700],
+                backgroundColor: ['#007bff', '#10B981', '#f39c12']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Gastos Fixos por Setor'
+                }
+            }
+        }
+    });
+</script>
 
 </body>
 </html>
