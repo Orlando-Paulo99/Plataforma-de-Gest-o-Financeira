@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extrato</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+<div class="mobile-menu-toggle" onclick="toggleMenu()">☰ Menu</div>
+<div class="menu-container" id="menuContainer">
+<iframe src="./menu/menu.html" style="width:100%; height:100%; border:none;"></iframe>
+</div>
+<div class="main-content">
+    <div class="dashboard-container">
+        <h1>Extrato de Transações</h1>
+        <div class="card">
+            <table style="width:100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #ddd;">
+                        <th style="padding: 10px;">Data</th>
+                        <th style="padding: 10px;">Descrição</th>
+                        <th style="padding: 10px;">Tipo</th>
+                        <th style="padding: 10px;">Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #eee;"><td style="padding: 10px;">01/10/2023</td><td style="padding: 10px;">Salário</td><td style="padding: 10px; color: #10B981;">Entrada</td><td style="padding: 10px; color: #10B981;">R$ 5.000,00</td></tr>
+                    <tr style="border-bottom: 1px solid #eee;"><td style="padding: 10px;">05/10/2023</td><td style="padding: 10px;">Supermercado</td><td style="padding: 10px; color: #e74c3c;">Saída</td><td style="padding: 10px; color: #e74c3c;">R$ 450,00</td></tr>
+                    <tr style="border-bottom: 1px solid #eee;"><td style="padding: 10px;">10/10/2023</td><td style="padding: 10px;">Internet</td><td style="padding: 10px; color: #e74c3c;">Saída</td><td style="padding: 10px; color: #e74c3c;">R$ 100,00</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script>
+function toggleMenu() {
+    const m = document.getElementById('menuContainer');
+    m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+</script>
+</body>
+</html>
