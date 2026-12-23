@@ -3,20 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>Home - Dashboard</title>
     <link rel="stylesheet" href="home.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
 <!-- menu lateral-->
 <div>
 <iframe src="./menu/menu.html" 
-        style="width:80%; height:100%; border:none; 
+        style="width:20%; height:100%; border:none; 
                position:fixed; left:0; top:0; bottom:0;">
 </iframe>
 </div>
 
+<div class="main-content">
+    <div class="dashboard-header">
+        <h1>Dashboard Financeiro</h1>
+    </div>
 
+    <div class="cards-container">
+        <div class="card">
+            <h3>Saldo Total</h3>
+            <p>R$ 45.250,00</p>
+        </div>
+        <div class="card">
+            <h3>Receitas do Mês</h3>
+            <p>R$ 12.800,00</p>
+        </div>
+        <div class="card">
+            <h3>Despesas do Mês</h3>
+            <p>R$ 5.420,00</p>
+        </div>
+    </div>
+
+    <div class="charts-container">
+        <div class="chart-box">
+            <h3>Fluxo de Caixa</h3>
+            <canvas id="lineChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <h3>Gastos Fixos por Setor</h3>
+            <canvas id="doughnutChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctxLine = document.getElementById('lineChart').getContext('2d');
+    new Chart(ctxLine, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+            datasets: [{
+                label: 'Saldo (R$)',
+                data: [10000, 15000, 22000, 28000, 35000, 45250],
+                borderColor: '#007bff',
+                backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+    const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
+    new Chart(ctxDoughnut, {
+        type: 'doughnut',
+        data: {
+            labels: ['Setor 1', 'Setor 2', 'Setor 3'],
+            datasets: [{
+                data: [2500, 1800, 1120],
+                backgroundColor: ['#007bff', '#10B981', '#f39c12']
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
 
 </body>
 </html>
