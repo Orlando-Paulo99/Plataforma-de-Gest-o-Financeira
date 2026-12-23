@@ -54,6 +54,7 @@ body {
     text-align: center;
     min-width: 250px;
     box-sizing: border-box;
+    overflow-x: auto;
 }
 
 .charts-container {
@@ -70,6 +71,12 @@ body {
     flex: 1;
     min-width: 300px;
     box-sizing: border-box;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
 }
 
 @media (max-width: 768px) {
@@ -90,5 +97,8 @@ body {
     }
     .charts-container {
         flex-direction: column;
+    }
+    .card {
+        min-width: 100%;
     }
 }
