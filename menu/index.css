@@ -1,6 +1,5 @@
-
 .menu{
-    background-color: #0d1b2a; /* Green */
+    background-color: #007bff;
     position: fixed;
     top: 0;
     width: 20%;
@@ -12,7 +11,7 @@
 .menu a {
     padding: 10px 15px;
     font-size: 14px;
-    color: #D1D5DB;
+    color: #ffffff;
     display: block;
     text-align:start;
     font-family: poppins;
@@ -26,7 +25,7 @@
 }
 .menu h1 {
     font-family: poppins;
-    color: #10B981;
+    color: #ffffff;
     text-align: start;
     font-size: 19px; 
     padding: 10px 15px;   
