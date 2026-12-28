@@ -1,23 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="./style.css">
+    <title>Login - Plataforma Financeira</title>
+    <link rel="stylesheet" href="../home.css">
 </head>
 <body>
-    <div class="login-container">
-        <h1>Login Page</h1>
-        <form action="/login" method="post">
-            <label for="username">Username:</label>
+<div class="login-page">
+    <div class="login-box">
+        <h1>Plataforma Financeira</h1>
+        <p class="login-subtitle">Faça login para acessar</p>
+        <form id="loginForm" onsubmit="fazerLogin(event)">
+            <label for="username">Usuário:</label>
             <input type="text" id="username" name="username" required>
-            <br>
-            <label for="password">Password:</label>
+            <label for="password">Senha:</label>
             <input type="password" id="password" name="password" required>
-            <br>
-            <button type="submit">Login</button>
+            <button type="submit">Entrar</button>
         </form>
     </div>
+</div>
+<script>
+function fazerLogin(e) {
+    e.preventDefault();
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+    if (user && pass) {
+        localStorage.setItem('usuarioLogado', user);
+        window.location.href = '../home.html';
+    }
+}
+</script>
 </body>
 </html>
